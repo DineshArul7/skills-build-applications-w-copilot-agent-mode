@@ -30,20 +30,19 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Use the shared API client and a common resource-state hook so every screen exposes loading, success, empty, and error states.
+- Logic tier decision: Keep route handlers thin and implement validation and capability behavior in service functions with deliberate 4xx errors.
+- Data tier decision: Require contract fields in Mongoose schemas, default team members to an empty array, and preserve the existing non-destructive upsert seed behavior.
+- Activity tracking approach: Validate activity input and existing user/team references, then store the activity with points derived from submitted minutes and the current time.
+- Team management approach: Require a name and mascot, validate submitted member references, and create teams with an empty members array when omitted.
+- Leaderboard approach: Sum activity points by team, include teams with no activity, sort by total points descending, and assign 1-based ranks.
+- Workout suggestions approach: Find the user by email, prefer workouts matching their fitness goal, fall back to their recent activity focus, and explain the recommendation.
 
 ## Test plan
 
-Record the commands you run and what each failure means.
-
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — passed, 5 tests.
+- API command: `npm run test:api --prefix octofit-tracker/backend` — passed, 4 tests.
+- Frontend command: `npm test --prefix octofit-tracker/frontend` — passed, 15 tests.
+- Backend build command: `npm run build --prefix octofit-tracker/backend` — passed.
+- Frontend build command: `npm run build --prefix octofit-tracker/frontend` — passed.
+- Additional repository check: `node --test tests/exercise-validation.test.mjs` — 35 of 42 tests passed. The remaining tests include starter-only assertions that expect an unimplemented scaffold and failures caused by the repository's existing Copy Exercise badge mismatch.
